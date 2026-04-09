@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny True/False Survey</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ffe6f0;
+  flex-direction: column;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 30px;
+  color: #ff3399;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+#trueBtn {
+  background-color: #4caf50;
+  color: white;
+}
+
+#falseBtn {
+  background-color: #f44336;
+  color: white;
+}
+
+.question {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Sagot mo Vs Kabadingan mo😍</h1>
+<div class="question" id="question">Loading question...</div>
+<button id="trueBtn">Oo</button>
+<button id="falseBtn">Hindi </button>
+
+<script>
+// Sample random questions
+const questions = [
+  "1.Natira ka naba sa Tewup? ",
+  "2.Kumakain kaba ng Tarub?",
+  "3.As a gay, maganda kaba?",
+  "4.Na try mo naba ipasok kamay mo sa tewup mo?",
+  "5.Maasim kaba na bading?"
+];
+
+const questionDiv = document.getElementById('question');
+const trueBtn = document.getElementById('trueBtn');
+const falseBtn = document.getElementById('falseBtn');
+
+// Pick a random question
+function pickQuestion() {
+  const q = questions[Math.floor(Math.random() * questions.length)];
+  questionDiv.textContent = q;
+}
+
+// Initialize
+pickQuestion();
+
+// Track True button size
+let trueWidth = 120;
+let trueHeight = 50;
+
+// False button click event
+falseBtn.addEventListener('click', () => {
+  // Increase True button size
+  trueWidth += 20;
+  trueHeight += 10;
+  trueBtn.style.width = trueWidth + 'px';
+  trueBtn.style.height = trueHeight + 'px';
+  
+  // Check if True covers False
+  const trueRect = trueBtn.getBoundingClientRect();
+  const falseRect = falseBtn.getBoundingClientRect();
+  
+  if (
+    trueRect.left < falseRect.right &&
+    trueRect.right > falseRect.left &&
+    trueRect.top < falseRect.bottom &&
+    trueRect.bottom > falseRect.top
+  ) {
+    falseBtn.disabled = true;
+    falseBtn.style.opacity = 0.3;
+  }
+});
+
+// True button click
+trueBtn.addEventListener('click', () => {
+  alert("BADING TANGINAMO HAHAHAHA👏");
+  // Pick another question
+  pickQuestion();
+  // Reset True button size
+  trueWidth = 120;
+  trueHeight = 50;
+  trueBtn.style.width = trueWidth + 'px';
+  trueBtn.style.height = trueHeight + 'px';
+  // Enable False button
+  falseBtn.disabled = false;
+  falseBtn.style.opacity = 1;
+});
+</script>
+
+</body>
+</html>
